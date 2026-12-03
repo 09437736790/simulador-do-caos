@@ -1,0 +1,78 @@
+
+argo-cd:
+  global:
+    domain: localhost
+
+  # Controlador de aplicações
+  controller:
+    replicas: 1
+
+  # Servidor web do Argo CD
+  server:
+    replicas: 1
+
+    service:
+      type: NodePort
+      nodePortHttp: 30080
+      nodePortHttps: 30443
+
+    ingress:
+      enabled: false
+
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+  # Git repository server
+  repoServer:
+    replicas: 1
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+  # ApplicationSet
+  applicationSet:
+    enabled: true
+    replicas: 1
+
+  # Desabilita SSO
+  dex:
+    enabled: false
+
+  # Redis standalone
+  redis:
+    enabled: true
+
+  redis-ha:
+    enabled: false
+
+  # Notificações
+  notifications:
+    enabled: true
+
+  configs:
+    params:
+      # Utilizando HTTP para acesso local
+      server.insecure: true
+
+    cm:
+      url: http://localhost:30080
+      admin.enabled: "true"
+      dex.config: ""
+
+    rbac:
+      policy.default: role:readonly
+      policy.csv: |
+        p, role:admin, applications, *, */*, allow
+        p, role:admin, clusters, get, *, allow
+        p, role:admin, repositories, *, *, allow
+        p, role:admin, projects, *, *, allow
+        g, argocd-admins, role:admin

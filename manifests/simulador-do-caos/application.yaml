@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: simulador-do-caos
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/09437736790/simulador-do-caos.git
+    targetRevision: HEAD
+    path: argocd-rancher/manifests/simulador-do-caos/app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: simulador-do-caos
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

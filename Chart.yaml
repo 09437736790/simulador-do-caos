@@ -1,0 +1,12 @@
+
+apiVersion: v2
+name: argocd-rancher
+description: Argo CD para Kubernetes local gerenciado pelo Rancher
+type: application
+version: 1.0.1
+appVersion: "2.8.4"
+
+dependencies:
+  - name: argo-cd
+    repository: https://argoproj.github.io/argo-helm
+    version: 5.35.0
