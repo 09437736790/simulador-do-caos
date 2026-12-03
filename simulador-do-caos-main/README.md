@@ -5,3 +5,4 @@
 **SIGTERM_SECONDS**
 
 Segundos para encerrar a aplicação
+t
